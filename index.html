@@ -50,8 +50,7 @@ li button{border:0;background:none;color:var(--soft);padding:.2rem .4rem}
 <script>
 const SHIFTS=[["open","AM","from 5:30am"],["mid","Mid","from 10am"],["close","PM","from 2pm"]];
 const $=id=>document.getElementById(id);
-// Paste your Apps Script web app URL (ends in /exec)
-const API="PASTE_WEB_APP_URL_HERE";
+const API="https://script.google.com/macros/s/AKfycbz_32u2EVjrbEEAZQPb4DgXI0dH7NvsNWOL5LJEB2NvH9JZc9JBcmwPEbcmj3Xs0giinA/exec";
 let tasks=[],armed=null,code="",seq=0,pending=0;
 try{code=localStorage.getItem("code")||""}catch(e){}
 const today=()=>new Date().toLocaleDateString("en-CA");
