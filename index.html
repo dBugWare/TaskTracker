@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TASK TRACKER</title>
+<title>Task Tracker</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none!important}
@@ -37,21 +37,21 @@ li button{border:0;background:none;color:var(--soft);padding:.2rem .4rem}
 <body>
 <main>
 <h1>Shift tasks</h1>
-<p id="status">Loading tasks…</p>
-<form id="login" hidden><input type="password" id="code" placeholder="Team passcode" aria-label="Team passcode" required><button class="add">Open tasks</button></form>
-<form id="f">
+<p id="status" role="status">Loading tasks…</p>
+<form id="login" hidden><input type="password" id="code" placeholder="Team code" aria-label="Team code" required><button class="add">Open tasks</button></form>
+<form id="f" hidden>
 <input type="text" id="name" placeholder="What needs doing?" aria-label="Task" maxlength="200" required>
 <select id="shift" aria-label="Shift"><option value="open">AM</option><option value="mid">Mid</option><option value="close">PM</option></select>
 <select id="repeat" aria-label="Repeats"><option value="daily">Every day</option><option value="once">One time</option></select>
 <button class="add" id="add" disabled>Add task</button>
 </form>
-<div class="cols" id="cols"></div>
+<div class="cols" id="cols" hidden></div>
 </main>
 <script>
-const SHIFTS=[["am","AM","from 5:30am"],["mid","Mid","from 10am"],["pm","PM","from 2pm"]];
+const SHIFTS=[["open","Opener","from 5:30am"],["mid","Mid","from 10am"],["close","Closer","from 2pm"]];
 const $=id=>document.getElementById(id);
 // Paste your Apps Script web app URL (ends in /exec)
-const API="https://script.google.com/macros/s/AKfycbz_32u2EVjrbEEAZQPb4DgXI0dH7NvsNWOL5LJEB2NvH9JZc9JBcmwPEbcmj3Xs0giinA/exec";
+const API="PASTE_WEB_APP_URL_HERE";
 let tasks=[],armed=null,code="",seq=0,pending=0;
 try{code=localStorage.getItem("code")||""}catch(e){}
 const today=()=>new Date().toLocaleDateString("en-CA");
@@ -84,15 +84,16 @@ async function call(body){
   if(data.error)throw new Error(data.error);
   return data.tasks;
 }
-function askCode(msg){code="";tasks=[];$("status").textContent=msg;$("login").hidden=false;$("add").disabled=true;render()}
+function show(open){$("f").hidden=$("cols").hidden=!open;$("login").hidden=open}
+function askCode(msg){code="";tasks=[];$("status").textContent=msg;show(false);$("code").value="";$("add").disabled=true;render()}
 async function sync(body={action:"list"}){
   const mine=++seq,write=body.action!=="list";
   if(write)pending++;
   try{
     const list=await call(body);
-    if(mine===seq){tasks=list;$("login").hidden=true;$("add").disabled=false;$("status").textContent="Daily tasks reset each morning.";render()}
+    if(mine===seq){tasks=list;show(true);$("add").disabled=false;$("status").textContent="Daily tasks reset each morning.";render()}
   }catch(e){
-    if(e.message==="passcode")askCode("Enter the code to edit tasks");
+    if(e.message==="passcode")askCode("That code isn’t right. Try again.");
     else{$("status").textContent=write?"That change didn’t save. Try again.":"Couldn’t load tasks. Retrying shortly.";render()}
   }finally{if(write)pending--}
 }
@@ -108,7 +109,7 @@ $("f").onsubmit=e=>{
   $("name").value="";
   store.put(t);
 };
-code?sync():askCode("Enter the team passcode.");
+code?sync():askCode("Enter the code");
 setInterval(()=>{render();if(code&&!pending&&!document.hidden)sync()},30000);
 </script>
 </body>
