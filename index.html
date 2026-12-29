@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Shift tasks</title>
-<meta name="claude:search" content="A task tracker with opener, mid and closer columns. Add one-time or daily tasks, tick them off, and delete them. A shift checklist or to-do board.">
+<title>TASK TRACKER</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none!important}
@@ -42,14 +41,14 @@ li button{border:0;background:none;color:var(--soft);padding:.2rem .4rem}
 <form id="login" hidden><input type="password" id="code" placeholder="Team passcode" aria-label="Team passcode" required><button class="add">Open tasks</button></form>
 <form id="f">
 <input type="text" id="name" placeholder="What needs doing?" aria-label="Task" maxlength="200" required>
-<select id="shift" aria-label="Shift"><option value="open">Opener</option><option value="mid">Mid</option><option value="close">Closer</option></select>
+<select id="shift" aria-label="Shift"><option value="open">AM</option><option value="mid">Mid</option><option value="close">PM</option></select>
 <select id="repeat" aria-label="Repeats"><option value="daily">Every day</option><option value="once">One time</option></select>
 <button class="add" id="add" disabled>Add task</button>
 </form>
 <div class="cols" id="cols"></div>
 </main>
 <script>
-const SHIFTS=[["open","Opener","from 5:30am"],["mid","Mid","from 10am"],["close","Closer","from 2pm"]];
+const SHIFTS=[["am","AM","from 5:30am"],["mid","Mid","from 10am"],["pm","PM","from 2pm"]];
 const $=id=>document.getElementById(id);
 // Paste your Apps Script web app URL (ends in /exec)
 const API="https://script.google.com/macros/s/AKfycbz_32u2EVjrbEEAZQPb4DgXI0dH7NvsNWOL5LJEB2NvH9JZc9JBcmwPEbcmj3Xs0giinA/exec";
@@ -93,7 +92,7 @@ async function sync(body={action:"list"}){
     const list=await call(body);
     if(mine===seq){tasks=list;$("login").hidden=true;$("add").disabled=false;$("status").textContent="Daily tasks reset each morning.";render()}
   }catch(e){
-    if(e.message==="passcode")askCode("Enter the team passcode.");
+    if(e.message==="passcode")askCode("Enter the code to edit tasks");
     else{$("status").textContent=write?"That change didn’t save. Try again.":"Couldn’t load tasks. Retrying shortly.";render()}
   }finally{if(write)pending--}
 }
