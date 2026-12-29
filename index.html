@@ -229,7 +229,7 @@ function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textCont
 function render(){
   const d=new Date(),h=d.getHours()+d.getMinutes()/60;
   const now=h>=14?"close":h>=10?"mid":"open";
-  $("cols").replaceChildren(...SHIFTS.map(([key,title,time])=>{
+  $("cols").replaceChildren(...SHIFTS.map(([key,title])=>{
     const s=el("section","",key===now?"now":""),ul=el("ul");
     const list=tasks.filter(t=>t.shift===key&&(t.daily||!t.done||t.done===today())).sort((a,b)=>a.made-b.made);
     const left=list.filter(t=>t.done!==today()).length;
