@@ -219,7 +219,7 @@
 <div class="cols" id="cols" hidden></div>
 </main>
 <script>
-const SHIFTS=[["open","AM"],["mid","Mid"],["close","PM"]];
+const SHIFTS=[["open","AM","from 5:30am"],["mid","Mid","from 10am"],["close","PM","from 1:30pm"]];
 const $=id=>document.getElementById(id);
 const API="https://script.google.com/macros/s/AKfycbz_32u2EVjrbEEAZQPb4DgXI0dH7NvsNWOL5LJEB2NvH9JZc9JBcmwPEbcmj3Xs0giinA/exec";
 let tasks=[],armed=null,code="",seq=0,pending=0;
@@ -229,7 +229,7 @@ function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textCont
 function render(){
   const d=new Date(),h=d.getHours()+d.getMinutes()/60;
   const now=h>=14?"close":h>=10?"mid":"open";
-  $("cols").replaceChildren(...SHIFTS.map(([key,title])=>{
+  $("cols").replaceChildren(...SHIFTS.map(([key,title,time])=>{
     const s=el("section","",key===now?"now":""),ul=el("ul");
     const list=tasks.filter(t=>t.shift===key&&(t.daily||!t.done||t.done===today())).sort((a,b)=>a.made-b.made);
     const left=list.filter(t=>t.done!==today()).length;
