@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Task Tracker</title>
+<title>Shift tasks</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none!important}
@@ -38,7 +38,7 @@ li button{border:0;background:none;color:var(--soft);padding:.2rem .4rem}
 <main>
 <h1>Shift tasks</h1>
 <p id="status" role="status">Loading tasks…</p>
-<form id="login" hidden><input type="password" id="code" placeholder="Team code" aria-label="Team code" required><button class="add">Open tasks</button></form>
+<form id="login" hidden><input type="password" id="code" placeholder="Team passcode" aria-label="Team passcode" required><button class="add">Open tasks</button></form>
 <form id="f" hidden>
 <input type="text" id="name" placeholder="What needs doing?" aria-label="Task" maxlength="200" required>
 <select id="shift" aria-label="Shift"><option value="open">AM</option><option value="mid">Mid</option><option value="close">PM</option></select>
@@ -48,7 +48,7 @@ li button{border:0;background:none;color:var(--soft);padding:.2rem .4rem}
 <div class="cols" id="cols" hidden></div>
 </main>
 <script>
-const SHIFTS=[["open","Opener","from 5:30am"],["mid","Mid","from 10am"],["close","Closer","from 2pm"]];
+const SHIFTS=[["open","AM","from 5:30am"],["mid","Mid","from 10am"],["close","PM","from 2pm"]];
 const $=id=>document.getElementById(id);
 // Paste your Apps Script web app URL (ends in /exec)
 const API="PASTE_WEB_APP_URL_HERE";
@@ -93,7 +93,7 @@ async function sync(body={action:"list"}){
     const list=await call(body);
     if(mine===seq){tasks=list;show(true);$("add").disabled=false;$("status").textContent="Daily tasks reset each morning.";render()}
   }catch(e){
-    if(e.message==="passcode")askCode("That code isn’t right. Try again.");
+    if(e.message==="passcode")askCode("That passcode isn’t right. Try again.");
     else{$("status").textContent=write?"That change didn’t save. Try again.":"Couldn’t load tasks. Retrying shortly.";render()}
   }finally{if(write)pending--}
 }
@@ -109,7 +109,7 @@ $("f").onsubmit=e=>{
   $("name").value="";
   store.put(t);
 };
-code?sync():askCode("Enter the code");
+code?sync():askCode("Enter the team passcode.");
 setInterval(()=>{render();if(code&&!pending&&!document.hidden)sync()},30000);
 </script>
 </body>
