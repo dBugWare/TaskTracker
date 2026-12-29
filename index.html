@@ -6,32 +6,210 @@
 <title>Shift tasks</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-[hidden]{display:none!important}
-:root{color-scheme:light;--bg:#e7eeea;--card:#fff;--ink:#13261f;--soft:#55685f;--line:#c5d3cc;--accent:#1d6b4f;--on:#fff;--mark:#f2b63d}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1a16;--card:#192721;--ink:#e6f0eb;--soft:#9db1a7;--line:#2f443a;--accent:#63c29c;--on:#0f1a16}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1a16;--card:#192721;--ink:#e6f0eb;--soft:#9db1a7;--line:#2f443a;--accent:#63c29c;--on:#0f1a16}
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Bricolage Grotesque",system-ui,sans-serif}
-main{max-width:64rem;margin:auto;padding:1.5rem 1rem}
-h1{font-size:2.4rem;font-weight:800;margin:0}
-p{color:var(--soft);margin:.25rem 0 1rem}
-form{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
-input[type=text]{flex:1 1 14rem}
-input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.6rem .7rem}
-button{cursor:pointer}
-.add{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:600}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem;align-items:start}
-section{background:var(--card);border-top:6px solid var(--line);padding:1rem}
-section.now{border-top-color:var(--mark)}
-h2{margin:0;font-size:1.3rem}
-ul{list-style:none;margin:0;padding:0}
-li{display:flex;gap:.6rem;align-items:center;border-top:1px solid var(--line);padding:.55rem 0}
-li label{display:flex;gap:.6rem;flex:1;align-items:center;min-width:0;overflow-wrap:anywhere}
-input[type=checkbox]{width:1.3rem;height:1.3rem;flex:none;accent-color:var(--accent)}
-.done span{text-decoration:line-through;color:var(--soft)}
-small{color:var(--soft)}
-li button{border:0;background:none;color:var(--soft);padding:.2rem .4rem}
+  /* ==========================================================
+     HIDDEN ELEMENTS
+     ========================================================== */
+
+  [hidden] {
+    display: none !important;
+  }
+
+
+  /* ==========================================================
+     THEME COLORS
+     The dark palette appears twice: once for the system
+     setting and once for the manual toggle. Edit both.
+     ========================================================== */
+
+  /* Light (default) */
+  :root {
+    color-scheme: light;
+
+    --bg:     #e7eeea;  /* page background */
+    --card:   #fff;     /* cards and form fields */
+    --ink:    #13261f;  /* main text */
+    --soft:   #55685f;  /* muted text */
+    --line:   #c5d3cc;  /* borders and dividers */
+    --accent: #1d6b4f;  /* primary button, checkboxes */
+    --on:     #fff;     /* text on accent */
+    --mark:   #f2b63d;  /* "now" section highlight */
+  }
+
+  /* Dark: follows the system, unless data-theme="light" */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+
+      --bg:     #0f1a16;
+      --card:   #192721;
+      --ink:    #e6f0eb;
+      --soft:   #9db1a7;
+      --line:   #2f443a;
+      --accent: #63c29c;
+      --on:     #0f1a16;
+    }
+  }
+
+  /* Dark: forced with data-theme="dark" */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg:     #0f1a16;
+    --card:   #192721;
+    --ink:    #e6f0eb;
+    --soft:   #9db1a7;
+    --line:   #2f443a;
+    --accent: #63c29c;
+    --on:     #0f1a16;
+  }
+
+
+
+  :root {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  * {
+    box-sizing: inherit;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    background-image: url("1053.png");
+    background-repeat: repeat;
+    background-size: auto;
+    color: var(--ink);
+    font: 16px/1.4 "Bricolage Grotesque", system-ui, sans-serif;
+  }
+
+  main {
+    max-width: 64rem;
+    margin: auto;
+    padding: 1.5rem 1rem;
+  }
+
+
+  h1 {
+    margin: 0;
+    font-size: 2.4rem;
+    font-weight: 800;
+  }
+
+  p {
+    margin: .25rem 0 1rem;
+    color: var(--soft);
+  }
+
+
+  form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  input[type=text] {
+    flex: 1 1 14rem;
+  }
+
+  input,
+  select,
+  button {
+    font: inherit;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: .6rem .7rem;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  .add {
+    background: var(--accent);
+    color: var(--on);
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+
+
+
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 1rem;
+    align-items: start;
+  }
+
+  section {
+    background: var(--card);
+    border-top: 6px solid var(--line);
+    padding: 1rem;
+  }
+
+  section.now {
+    border-top-color: var(--mark);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+
+
+
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    display: flex;
+    gap: .6rem;
+    align-items: center;
+    border-top: 1px solid var(--line);
+    padding: .55rem 0;
+  }
+
+  li label {
+    display: flex;
+    gap: .6rem;
+    flex: 1;
+    align-items: center;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  input[type=checkbox] {
+    width: 1.3rem;
+    height: 1.3rem;
+    flex: none;
+    accent-color: var(--accent);
+  }
+
+  .done span {
+    text-decoration: line-through;
+    color: var(--soft);
+  }
+
+  small {
+    color: var(--soft);
+  }
+
+  /* Buttons inside list items: plain, no box */
+  li button {
+    border: 0;
+    background: none;
+    color: var(--soft);
+    padding: .2rem .4rem;
+  }
 </style>
 </head>
 <body>
