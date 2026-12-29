@@ -68,16 +68,21 @@
     box-sizing: inherit;
   }
 
-  body {
-    margin: 0;
-    background: var(--bg);
-    background-image: url("1053.png");
-    background-repeat: repeat;
-    background-size: auto;
-    background-attachment: fixed;
-    color: var(--ink);
-    font: 16px/1.4 "Bricolage Grotesque", system-ui, sans-serif;
-  }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.4 "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("1053.png") repeat;
+  pointer-events: none;
+}
 
   main {
     max-width: 64rem;
